@@ -2,278 +2,216 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NY Creative & Events | Multiplataforma</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NY Creative & Events | Experiencias de Diseño</title>
     
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#ff6b6b">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
+            --dorado: #d4af37;
             --primario: #ff6b6b;
-            --oscuro: #1a1a1a;
-            --gris-suave: #f4f4f4;
+            --oscuro: #121212;
             --blanco: #ffffff;
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --gris: #f8f9fa;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent; /* Evita el recuadro azul en móviles */
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--blanco); color: var(--oscuro); }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--blanco);
-            color: var(--oscuro);
-            overflow-x: hidden;
-        }
-
-        /* --- NAVEGACIÓN MULTIPLATAFORMA --- */
-        .navbar {
+        /* --- NAVEGACIÓN --- */
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            height: 70px;
-            padding: 0 5%;
+            padding: 20px 5%;
+            background: rgba(255,255,255,0.98);
             position: fixed;
             width: 100%;
             top: 0;
-            z-index: 2000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
         }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: bold; }
         .logo span { color: var(--primario); }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--oscuro); margin-left: 30px; font-weight: 600; font-size: 0.8rem; letter-spacing: 1px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primario); }
 
-        .nav-links {
-            display: flex;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links li a {
-            text-decoration: none;
-            color: var(--oscuro);
-            margin-left: 30px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            transition: var(--transition);
-        }
-
-        .btn-ws {
-            background: var(--primario);
-            color: var(--blanco) !important;
-            padding: 10px 20px;
-            border-radius: 50px;
-        }
-
-        /* --- MENU MOVIL --- */
-        .burger { display: none; cursor: pointer; z-index: 2100; }
-        .burger div { width: 25px; height: 2px; background: var(--oscuro); margin: 6px; transition: var(--transition); }
-
-        /* --- HERO RESPONSIVO --- */
+        /* --- HERO SECTION --- */
         .hero {
             height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1500');
-            background-size: cover;
-            background-position: center;
-            color: var(--blanco);
-            padding: 20px;
+            color: white;
         }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 8vw, 5rem); margin-bottom: 20px; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 30px; letter-spacing: 2px; }
 
-        .hero-content h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 10vw, 4rem);
-            margin-bottom: 15px;
-        }
-
-        .hero-content p {
-            font-size: clamp(1rem, 4vw, 1.2rem);
-            margin-bottom: 30px;
-            font-weight: 300;
-        }
-
-        /* --- GRILLA DE SERVICIOS ADAPTABLE --- */
-        .section { padding: 80px 5%; }
-        .section-title {
-            text-align: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            margin-bottom: 50px;
-        }
-
-        .grid {
+        /* --- GALERÍA DE PRODUCTOS (GRID) --- */
+        .section { padding: 100px 5%; text-align: center; }
+        .section h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 50px; }
+        
+        .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
         }
 
-        .card {
-            background: var(--gris-suave);
-            padding: 40px 30px;
-            border-radius: 20px;
-            text-align: center;
-            transition: var(--transition);
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 450px;
+            transition: 0.5s;
+            cursor: pointer;
         }
 
-        .card:hover { transform: translateY(-10px); background: var(--blanco); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .card i { font-size: 3rem; color: var(--primario); margin-bottom: 20px; }
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            text-align: left;
+        }
+
+        .product-card:hover img { transform: scale(1.1); }
+        .product-card h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; }
+
+        /* --- SECCIÓN ESPECÍFICA DE CADA COSA --- */
+        .detail-section { display: flex; align-items: center; gap: 50px; padding: 100px 5%; flex-wrap: wrap; }
+        .detail-text { flex: 1; min-width: 300px; text-align: left; }
+        .detail-image { flex: 1; min-width: 300px; }
+        .detail-image img { width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .detail-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 20px; color: var(--primario); }
+
+        /* --- BOTÓN WHATSAPP --- */
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+        .btn-whatsapp:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); }
 
         /* --- FOOTER --- */
-        footer {
-            background: var(--oscuro);
-            color: var(--blanco);
-            padding: 60px 5% 20px;
-            text-align: center;
-        }
+        footer { background: var(--oscuro); color: white; padding: 60px 5%; text-align: center; }
+        .socials a { color: white; margin: 0 15px; font-size: 1.5rem; transition: 0.3s; }
+        .socials a:hover { color: var(--primario); }
 
-        .phone-link {
-            color: var(--primario);
-            font-size: 1.5rem;
-            text-decoration: none;
-            font-weight: bold;
-            display: block;
-            margin: 20px 0;
-        }
-
-        /* --- MEDIA QUERIES (TABLETS Y MOVILES) --- */
-        @media screen and (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                right: -100%;
-                top: 0;
-                height: 100vh;
-                width: 80%;
-                background: var(--blanco);
-                flex-direction: column;
-                justify-content: center;
-                transition: 0.5s;
-                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
-            }
-
-            .nav-links.active { right: 0; }
-            .nav-links li { margin: 20px 0; }
-            .nav-links li a { margin: 0; font-size: 1.2rem; }
-            .burger { display: block; }
-            
-            /* Animación Burger */
-            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
-            .toggle .line2 { opacity: 0; }
-            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 3rem; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="logo">NY <span>Creative</span></div>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
-            <li><a href="https://wa.me/528136353775" class="btn-ws">WhatsApp</a></li>
+    <nav>
+        <div class="logo">NY <span>Studio</span></div>
+        <ul class="nav-links">
+            <li><a href="#digital">Digital</a></li>
+            <li><a href="#dulces">Gomitas</a></li>
+            <li><a href="#velas">Velas</a></li>
+            <li><a href="tel:8136353775">8136353775</a></li>
         </ul>
-        <div class="burger" id="burger">
-            <div class="line1"></div>
-            <div class="line2"></div>
-            <div class="line3"></div>
-        </div>
     </nav>
 
-    <header class="hero" id="inicio">
+    <header class="hero">
         <div class="hero-content">
-            <h1>NY Creative & Events</h1>
-            <p>Agencia Integral: Digital, Dulces y Detalles.</p>
-            <a href="#servicios" class="btn-ws" style="padding: 15px 40px; text-decoration: none;">Explorar</a>
+            <p>NAHOMI & YAHIR PRESENTAN</p>
+            <h1>Eventos con Alma</h1>
+            <a href="https://wa.me/528136353775" class="btn-whatsapp">Agenda tu fecha</a>
         </div>
     </header>
 
-    <section class="section" id="servicios">
-        <h2 class="section-title">Nuestros Servicios</h2>
-        <div class="grid">
-            <div class="card">
-                <i class="fas fa-code"></i>
-                <h3>Digital</h3>
-                <p>Invitaciones web y diseño interactivo.</p>
+    <section class="section">
+        <h2>Nuestro Portafolio</h2>
+        <div class="product-grid">
+            <div class="product-card" id="digital">
+                <img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?q=80&w=800" alt="Invitación Digital">
+                <div class="product-overlay">
+                    <h3>Invitaciones Pro</h3>
+                    <p>Digitales, interactivas y 100% personalizadas.</p>
+                </div>
             </div>
-            <div class="card">
-                <i class="fas fa-candy-cane"></i>
-                <h3>Gomitas</h3>
-                <p>Barras de dulces y snacks personalizados.</p>
+            <div class="product-card" id="dulces">
+                <img src="https://images.unsplash.com/photo-1582050041567-9cfdd330d545?q=80&w=800" alt="Gomitas">
+                <div class="product-overlay">
+                    <h3>Gomitas Gourmet</h3>
+                    <p>Mezclas únicas de chamoy y sabores frutales.</p>
+                </div>
             </div>
-            <div class="card">
-                <i class="fas fa-birthday-cake"></i>
-                <h3>Quequitos</h3>
-                <p>Repostería creativa para todo evento.</p>
-            </div>
-            <div class="card">
-                <i class="fas fa-fire"></i>
-                <h3>Velas</h3>
-                <p>Velas aromáticas hechas a mano.</p>
+            <div class="product-card" id="velas">
+                <img src="https://images.unsplash.com/photo-1602872030219-cbf638af280c?q=80&w=800" alt="Velas Aromáticas">
+                <div class="product-overlay">
+                    <h3>Velas de Autor</h3>
+                    <p>Aromas que crean recuerdos imborrables.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="section" id="nosotros" style="background: var(--gris-suave);">
-        <div style="max-width: 800px; margin: auto; text-align: center;">
-            <h2 class="section-title">Sobre Nosotros</h2>
-            <p><strong>Nahomi y Yahir</strong> unimos creatividad y tecnología para ofrecerte un servicio único en Santa Catarina. Desde la programación de tu invitación hasta las manualidades de tu evento.</p>
+    <section class="detail-section" style="background: var(--gris);">
+        <div class="detail-image">
+            <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=800" alt="Invitación interactiva">
+        </div>
+        <div class="detail-text">
+            <h2>Invitaciones Digitales</h2>
+            <p>Lleva tu evento al siguiente nivel con nuestras invitaciones web. Incluyen:</p>
+            <ul style="list-style: none; margin: 20px 0;">
+                <li><i class="fas fa-check-circle" style="color:var(--primario)"></i> GPS y mapas en tiempo real</li>
+                <li><i class="fas fa-check-circle" style="color:var(--primario)"></i> Confirmación directa a WhatsApp</li>
+                <li><i class="fas fa-check-circle" style="color:var(--primario)"></i> Cuenta regresiva y música</li>
+            </ul>
+            <a href="https://wa.me/528136353775" class="btn-whatsapp">Pedir presupuesto</a>
+        </div>
+    </section>
+
+    <section class="detail-section">
+        <div class="detail-text">
+            <h2>Mesas de Dulces & Velas</h2>
+            <p>Creamos experiencias sensoriales. Nuestras gomitas artesanales y velas aromáticas se personalizan según la temática de tu evento.</p>
+            <p><strong>Quequitos, manualidades y más:</strong> Todo hecho a mano por Nahomi y Yahir.</p>
+            <a href="https://wa.me/528136353775" class="btn-whatsapp">Contactar</a>
+        </div>
+        <div class="detail-image">
+            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=800" alt="Decoración NY">
         </div>
     </section>
 
     <footer>
-        <p>¿Listo para tu próximo evento?</p>
-        <a href="tel:8136353775" class="phone-link">8136353775</a>
-        <div style="margin-bottom: 30px;">
-            <a href="#" style="color:white; margin:0 10px; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
-            <a href="#" style="color:white; margin:0 10px; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+        <h2 style="font-family:'Playfair Display'; margin-bottom: 20px;">NY Creative & Events</h2>
+        <p>Santa Catarina, Nuevo León | 8136353775</p>
+        <div class="socials" style="margin: 30px 0;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/528136353775"><i class="fab fa-whatsapp"></i></a>
         </div>
-        <p style="font-size: 0.7rem; opacity: 0.5;">&copy; 2026 NY Creative & Events. Todos los derechos reservados.</p>
+        <p style="opacity: 0.5; font-size: 0.8rem;">&copy; 2026 Diseñado por Yahir para el mundo.</p>
     </footer>
 
-    <script>
-        const burger = document.getElementById('burger');
-        const nav = document.getElementById('nav-links');
-        const navLinks = document.querySelectorAll('.nav-links li');
-
-        burger.addEventListener('click', () => {
-            // Abrir/Cerrar menú
-            nav.classList.toggle('nav-active');
-            nav.classList.toggle('active');
-            
-            // Animación burger
-            burger.classList.toggle('toggle');
-        });
-
-        // Cerrar menú al hacer click en un enlace
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                nav.classList.remove('active');
-                burger.classList.remove('toggle');
-            });
-        });
-    </script>
 </body>
 </html>
